@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[a4paper,hmargin=24mm,vmargin=21mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Long legal plays in the powerset partition game}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Long legal plays in the powerset partition game}
+\author{}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+\begin{abstract}
+For the partition game posed by Wiesner, the half-block conjecture
+holds for every ground set of size at most seven. It also holds when
+the number of blocks is at most eight, or when it is at least
+\(2^{n-4}-2\) on an \(n\)-element set with \(n\ge7\).
+The proof uses a shattering bound for the sets that can witness a
+move after a fixed starting point, and counts such witnesses by their
+distance from the union of their block.
+\end{abstract}
+
+\section{The game}
+
+Let \(n\ge1\), \(V=[n]\), and partition all nonempty subsets of \(V\)
+into \(m\) nonempty blocks. Choose a first point freely. At a stage
+with chosen set \(J\), a block is active if some member meets \(J\).
+A new point may be chosen from a nonempty member of an active block
+that is disjoint from \(J\). Play stops when no move is possible.
+The conjecture asks for a play activating at least
+\(\lceil m/2\rceil\) blocks \cite{wiesner}.
+Activity persists and the size of \(J\) increases on every move, so
+any prefix reaching the target extends to a successful terminal play.
+
+\begin{theorem}\label{main}
+The conjecture holds when \(n\le7\) or \(m\le8\).
+It also holds for \(n\ge7\) and \(m\ge2^{n-4}-2\).
+\end{theorem}
+
+\section{Counting possible witnesses}
+
+For a member \(B\), let \(U(B)\) denote the union of its block.
+Define
+\[
+ {\cal D}_x=\{B\subseteq V\setminus\{x\}:B\ne\varnothing,\ x\in U(B)\},
+ \qquad
+ W=\sum_{B\ne\varnothing}|U(B)\setminus B|.
+\]
+Starting at \(x\) activates every block containing a member that
+contains \(x\). Thus every \(B\in{\cal D}_x\) belongs to an active block
+throughout a play starting at \(x\). It can witness a move as long as
+it is disjoint from the previously chosen points.
+Counting the same pairs \((x,B)\) by either coordinate gives
+\[
+                         W=\sum_{x\in V}|{\cal D}_x|.       \tag{1}
+\]
+
+\begin{lemma}\label{short}
+If every legal play has length at most \(\ell\), with \(2\le\ell\le n\),
+then
+\[
+ W\le n\sum_{i=0}^{\ell-2}\binom{n-1}{i}.
+                                                               \tag{2}
+\]
+\end{lemma}
+
+\begin{proof}
+A family shatters a set \(T\) if its intersections with \(T\)
+include all subsets of \(T\). If \({\cal D}_x\) shatters a set of
+size \(\ell-1\), start at \(x\) and select every point \(y\in T\)
+using a member with trace \(\{y\}\). Each witness avoids \(x\)
+and every earlier point of \(T\). Then a member with empty trace
+is still nonempty and disjoint from all chosen points, permitting
+one more move. This gives length \(\ell+1\), a contradiction.
+
+For a family on \(q\) points with no shattered \((d+1)\)-set,
+the Sauer--Shelah bound is \(\sum_{i=0}^d\binom qi\).
+For an inductive proof, split the family along one coordinate and
+remove that coordinate, obtaining two families of traces \(A,C\).
+Their union shatters no \((d+1)\)-set because each trace on the
+remaining coordinates comes from an original member. Their intersection
+shatters no \(d\)-set, because shattering in the intersection would
+allow the two choices of the removed coordinate for each trace, giving
+a shattered \((d+1)\)-set in the original family. If \(d=0\), this
+says the intersection is empty. Add the induction bounds for
+\(A\cup C\) and \(A\cap C\) using Pascal's identity. The \(q=0\)
+case has at most one set, and the empty family has size zero.
+Apply the bound with \(q=n-1\), \(d=\ell-2\) to each
+\({\cal D}_x\) and use (1).
+\end{proof}
+
+Let \(h\) be the number of distinct block unions and \(p_i\) the number
+of members with \(|U(B)\setminus B|=i\). A member counted by \(p_0\)
+equals a block union, so \(p_0\le h\le m\).
+A member counted by \(p_1\) is obtained by deleting one point from
+a distinct block union. Let \({\cal U}\) be the set of those unions.
+Counting these deletions gives
+\[
+\begin{split}
+ W &\ge (2^n-1)-m,\\
+ W &\ge 2(2^n-1)-2p_0-p_1
+       \ \ge\ 2(2^n-1)-2h-\sum_{U\in{\cal U}} |U|.
+\end{split}
+\tag{3}
+\]
+The first bound counts one for every member with positive distance.
+For the second, every distance at least two contributes at least two.
+An overlap between two lists of deletions reduces the upper bound
+on \(p_1\) by at least one.
+
+\section{Ranges implied by long plays}
+
+Once a play has selected \(k\) points, any inactive block contains
+only subsets of the \(n-k\) remaining points. Each inactive block
+contains a distinct nonempty member, so there are at most
+\(2^{n-k}-1\) inactive blocks. Consequently a legal prefix of length
+\(k\) gives the desired score whenever \(m\ge2^{n-k+1}-2\).
+
+First, for \(n\ge2\) and \(m\ge2^{n-1}-2\), any legal two-point
+prefix suffices. If every block is a singleton, any first point
+already activates \(2^{n-1}=\lceil m/2\rceil\) blocks. Otherwise,
+choose distinct members \(A,B\) in one block, ordered so there is
+an \(x\in A\setminus B\). Start at \(x\) and use \(B\) for the second move.
+
+For \(n\ge3\) and \(m\ge2^{n-2}-2\), a three-point prefix suffices.
+If none exists, Lemma~\ref{short} with \(\ell=2\) and the first
+inequality of (3) give \(m\ge2^n-1-n\ge2^{n-1}-2\).
+The last inequality follows from \(2^{n-1}+1\ge n\), which holds
+at \(n=3\) and is preserved by incrementing \(n\).
+This reduces to the two-point case.
+
+For \(n\ge5\) and \(m\ge2^{n-3}-2\), it suffices to have a
+four-point prefix. If none exists, the same bounds with \(\ell=3\)
+give \(m\ge2^n-1-n^2\ge2^{n-2}-2\).
+For the last step use \(3\cdot2^{n-2}+1\ge n^2\), with
+equality at 5. If it holds at \(n\ge5\), then
+\(3\cdot2^{n-1}+1\ge2n^2-1\ge(n+1)^2\), proving the induction.
+
+Now suppose \(n\ge7\) and \(m\ge2^{n-4}-2\).
+If there is a five-point prefix, the target follows. Otherwise
+Lemma~\ref{short} with \(\ell=4\) gives
+\[
+           W\le P(n):=n\left(1+(n-1)+\binom{n-1}{2}\right).
+                                                               \tag{4}
+\]
+We show that \(m\ge2^{n-3}-2\), the range just proved.
+
+\textbf{\(n=7\).} If \(m\le13\), then \(h\le13\).
+The largest possible sum of sizes of 13 distinct unions is
+\(7+7\cdot6+5\cdot5=74\), by taking the 13 largest subsets.
+If fewer than 13 are used or the sum is smaller, (3) gives
+\(W\ge155\). If equality in the size bound occurs, all seven
+six-element unions are present. A five-element subset obtained
+by deleting two points from \(V\) is then reached by one deletion
+from two different unions. Hence \(p_1\le73\) and again
+\(W\ge2\cdot127-26-73=155\). This contradicts \(P(7)=154\).
+
+\textbf{\(n=8\).} If \(m\le29\), the analogous size bound on the
+largest 29 distinct unions is \(8+8\cdot7+20\cdot6=184\).
+Equation (3) gives \(W\ge510-58-184=268>P(8)=232\).
+
+\textbf{\(n\ge9\).} Equations (3) and (4) give
+\(m\ge2^n-1-P(n)\ge2^{n-3}-2\).
+For the second inequality, \(P(9)=333<7\cdot2^6+1\) and
+\[
+ 2P(n)-P(n+1)=(n^3-4n^2+n-2)/2>1
+\]
+for \(n\ge9\). Therefore \(P(n)\le7\cdot2^{n-3}+1\)
+follows by induction.
+
+\section{Few blocks}
+
+Write \(F\) for the block containing \(V\), active from every start.
+Let \(I(x)\) consist of the other blocks having some member containing
+\(x\). The block of any nonempty set \(S\) is either \(F\) or belongs
+to \(\bigcap_{x\in S} I(x)\).
+
+If \(m=1\), any first point succeeds. For \(2\le m\le4\), selecting
+a point in a member of any block other than \(F\) activates two blocks.
+For \(m=5,6\), a start with two ordinary blocks suffices.
+Otherwise \(|I(x)|\le1\) for every \(x\). Choose points \(x,y,z\)
+from three distinct ordinary blocks. They are distinct and their
+sets \(I\) are disjoint, so \(\{y,z\}\) lies in \(F\). Start at \(x\)
+and use this set to select \(y\), activating three blocks.
+
+For \(m=7,8\), a start with \(|I(x)|\ge3\) suffices.
+If every \(|I(x)|\le1\), choose points \(x,y,z,w\) in four distinct
+ordinary blocks. Start at \(x\), select \(y\) via \(\{y,z\}\), then
+select \(z\) via \(\{z,w\}\). Both witness sets lie in \(F\) and
+avoid previous points at their corresponding step. This activates four blocks.
+In the remaining case choose \(x\) with \(|I(x)|=2\), with all
+\(|I|\le2\). If \(V\setminus\{x\}\) lies in an active block,
+it permits choosing any point in an additional ordinary block.
+Such a point exists outside \(\{x\}\), since any inactive block
+has no member containing \(x\).
+If \(V\setminus\{x\}\) lies in an inactive block \(C\),
+then every \(v\ne x\) has \(C\in I(v)\).
+Choose distinct ordinary blocks \(D,E\) outside \(I(x)\cup\{C\}\).
+They exist because \(m\ge7\). Take \(y,z\) with \(D\in I(y)\),
+\(E\in I(z)\). Then \(I(y)=\{C,D\}\), \(I(z)=\{C,E\}\), and
+\(x,y,z\) are distinct. Starting at \(y\), the set \(\{x,z\}\)
+in \(F\) permits choosing \(z\), activating \(F,C,D,E\).
+
+This proves the few-block result. For \(n\le3\), every partition has
+at most seven blocks. For \(n=4,5\), the few-block result and the
+three-point range cover all \(m\). For \(n=6\) use the four-point range
+and for \(n=7\) use the five-point range, together with the few-block
+result. This completes Theorem~\ref{main}.
+
+\section*{Verification and attribution}
+The Python verifier cross-checks the witness bound on every family of
+nonempty subsets of a four-point set. It checks the finite numerical
+inequalities and explores the original game on seeded sample partitions.
+The first parameter range not settled by this note is \(n=8\) with
+\(9\le m\le13\).
+The earlier local note \cite{previous} established \(n\le5\).
+
+\textbf{AI assistance.} Zhang Weizhi (Capital Medical University)
+initiated the investigation. OpenAI Codex developed the proofs and
+verification code and drafted the notes. Independent human review
+has not been recorded.
+
+\begin{thebibliography}{9}
+\bibitem{wiesner} F. Wiesner, Improved conjecture about partitions of
+the powerset without the empty set, MathOverflow 455120 (2023).
+\href{https://mathoverflow.net/questions/455120}{MathOverflow question 455120}.
+\bibitem{previous} Earlier proof and computational notes, 1 December 2026.
+\href{https://github.com/Thaumy810975/lucas-and-two-open-problems}{Public repository}.
+\end{thebibliography}
+\end{document}
